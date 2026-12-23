@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Çetinalp Rent a Car</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <strong>Çetinalp Rent a Car</strong>
+    <nav><a href="#araclar">Araçlar</a><a href="#kirala">Kirala</a><a href="#hakkimda">Hakkımda</a></nav>
+  </header>
+
+  <main>
+    <section class="giris">
+      <h1>Yolculuğuna uygun aracı seç</h1>
+      <p>Günlük fiyatı gör, tarihleri gir, toplam tutarı hemen hesapla.</p>
+    </section>
+
+    <section id="araclar">
+      <h2>Araçlar</h2>
+      <label for="filtre">Araç tipi</label>
+      <select id="filtre">
+        <option value="hepsi">Hepsi</option>
+        <option value="Sedan">Sedan</option>
+        <option value="Hatchback">Hatchback</option>
+        <option value="SUV">SUV</option>
+        <option value="Minivan">Minivan</option>
+      </select>
+      <div id="liste"></div>
+    </section>
+
+    <section id="kirala">
+      <h2>Kiralama</h2>
+      <form id="form">
+        <label for="arac">Araç</label>
+        <select id="arac"></select>
+        <label for="alis">Alış tarihi</label>
+        <input type="date" id="alis" required>
+        <label for="teslim">Teslim tarihi</label>
+        <input type="date" id="teslim" required>
+        <button type="submit">Rezervasyon yap</button>
+      </form>
+      <p id="sonuc" aria-live="polite"></p>
+    </section>
+
+    <section id="hakkimda">
+      <h2>Hakkımda</h2>
+      <p>Merhaba, ben Cafer Çetinalp. İstanbul Nişantaşı Üniversitesi MYO'da okuyorum.</p>
+
+      <h3>Yetkinliklerim</h3>
+      <ul style="list-style-position: inside">
+        <li>HTML, CSS ve JavaScript</li>
+        <li>C# ve SQL Server</li>
+      </ul>
+
+      <h3>Bu projede neler yaptım?</h3>
+      <ul style="list-style-position: inside">
+        <li>Araçları tipe göre filtreleme</li>
+        <li>Her araç için özellik sayfası</li>
+        <li>Tarihe göre kiralama ücreti hesaplama</li>
+        <li>Telefona uyumlu tasarım</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Bu site bir ders projesidir; gerçek kiralama yapılmaz.</footer>
+  <script src="araclar.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Araç Özellikleri | Çetinalp Rent a Car</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <strong>Çetinalp Rent a Car</strong>
+    <nav><a href="index.html#araclar">Araçlara dön</a></nav>
+  </header>
+  <main>
+    <section id="detay"></section>
+  </main>
+
+  <script src="araclar.js"></script>
+  <script>
+    const no = new URLSearchParams(location.search).get("arac");
+    const a = araclar[no];
+    const detay = document.getElementById("detay");
+
+    if (a) {
+      detay.innerHTML = `
+        <h1>${a.ad}</h1>
+        <img src="images/${a.resim}" alt="${a.ad}" style="width:100%; max-width:600px">
+        <ul style="list-style:none">
+          <li>Tip: ${a.tip}</li>
+          <li>Vites: ${a.vites}</li>
+          <li>Yakıt: ${a.yakit}</li>
+          <li>Koltuk sayısı: ${a.koltuk}</li>
+          <li>Bagaj: ${a.bagaj}</li>
+          <li><strong>${a.fiyat} TL / gün</strong></li>
+        </ul>
+        <a href="index.html#kirala">Kiralama formuna git</a>`;
+    } else {
+      detay.textContent = "Araç bulunamadı. Araç listesinden birini seç.";
+    }
+  </script>
+</body>
+</html>
